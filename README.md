@@ -22,7 +22,7 @@ libraries.
 
 On Linux / macOS:
 
-text
+
 g++ main.cpp -o complaint_office
 ./complaint_office
 On Windows (Command Prompt or MinGW):
