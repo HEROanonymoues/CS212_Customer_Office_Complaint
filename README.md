@@ -11,10 +11,10 @@ A console application for a customer complaint office. Customers are stored in a
 | # | Student Name | University ID |
 | --- | --- | --- |
 | 1 | Ibrahim Abdelfattah | 200080487 |
-| 2 | [Student Name] | [University ID] |
-| 3 | [Student Name] | [University ID] |
-| 4 | [Student Name] | [University ID] |
-| 5 | [Student Name] | [University ID] |
+| 2 | Ahmed Selim | 200079694 |
+| 3 | Belal Samir | 200067696 |
+| 4 | Ali Ahmed | 200068656 |
+| 5 | Azzam Saleh | 2000870101 |
 
 **Registered practical section:** 7175
 
