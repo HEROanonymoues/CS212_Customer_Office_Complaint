@@ -9,7 +9,7 @@ struct Customer{
 
 int id;
 string name , phone;
-Customer* next
+Customer* next;
 
 };
 
@@ -24,7 +24,7 @@ int front = -1,rear = -1,qCount = 0;
 //resolved complaints stack
 
 int stArr[n];
-intstCust[n];
+int stCust[n];
 string stIssue[n];
 int top = -1;
 
@@ -34,6 +34,7 @@ struct Node{
 int data;
 int cust_id;
 string issue;
+string status;
 Node* left;
 Node* right;
 
@@ -47,14 +48,14 @@ left = right = NULL;}
 
 };
 
-const string isPending  = "Pending...";
+const string stPending  = "Pending";
 const string stResolved = "Resolved!";
 const string stArchived = "Archived";
 
 Node* root = NULL;
 
 Node* searchBST(Node* r, int key);
-bool customerHasComplaints(node* r, int cid);
+bool customerHasComplaints(Node* r, int cid);
 Node* deleteCustomerArchived(Node* r,int cid);
 
 //removed spaces from start and end
@@ -62,7 +63,7 @@ Node* deleteCustomerArchived(Node* r,int cid);
 string trim(string s){
 
 int a = 0;
-int b = (int).length() - 1;
+int b = (int)s.length() - 1;
 while(a <= b && (s[a] == ' ' || s[a] == '\t' || s[a] == '\r'))
 a++;
 while(b >= a && (s[b] == ' ' || s[b] == '\t' || s[b] == '\r'))
@@ -113,9 +114,9 @@ if(!ok){
 cout<<"Invalid input , please enter a number"<<endl;
 continue;}
 
-while(i<(int)s.length && s[i] == '0')
+while(i<(int)s.length() && s[i] == '0')
 i++;
-if((int)s.length - i > 9){
+if((int)s.length() - i > 9){
 
 cout<<"Number is too big, Enter a smaller number"<<endl;
 continue;}
@@ -133,7 +134,7 @@ return true;}
 //checkpoint
 
 //read id , must be bigger than zero
-bool readpositiveInt(string prompt , int& val){
+bool readPositiveInt(string prompt , int& val){
 
 while(true){
 if(!readInt(prompt , val))
@@ -159,7 +160,7 @@ cout<<"Input cannot be empty"<<endl;}
 
 }
 
-bool ValidateName(sting name){
+bool ValidateName(string name){
 
 if(name.length() < 3 || name.length() > 30 || name.empty()){
 return false;}
@@ -168,8 +169,9 @@ for(char c : name){
 
 if(!isalpha(c) && c!= ' '){
 return false;}
+}
 
-return true;} 
+return true;
 }
 
 // name and check
@@ -338,7 +340,7 @@ head = NULL;}
 bool isEmptyQ(){
 return(qCount == 0);}
 
-//true if queue is full 
+//true if queue is full
 bool isFullQ(){
 return(qCount == n);
 }
@@ -442,10 +444,13 @@ int ids[n];
 int cids[n];
 string issues[n];
 for(int i = 0;i<cnt;i++){
-int pos = (front + i) % n;}
+int pos = (front + i) % n;
+ids[i] = qArr[pos];
+cids[i] = qCust[pos];
+issues[i] = qIssue[pos];}
 
 for(int i = 0;i<cnt - 1;i++){
-for(int j = 0;j < cnt - 1;i++){
+for(int j = 0;j < cnt - 1;j++){
 if(cids[j] > cids[j + 1]){
 
 int t = cids[j];
@@ -484,7 +489,7 @@ return top + 1;}
 
 //add a resolved complaint to the stack
 void push(int id,int cid,string iss){
-if(isFullS){
+if(isFullS()){
 cout<<"Stack Overflow"<<endl;
 return;}
 
@@ -510,6 +515,7 @@ cout<<"Popped complaint ID: "<<pid<<" [Archived]"<<endl;}
 
 //remove a complaint from stack by id
 void removeFromS(int id){
+int idx = -1;
 for(int i = 0;i<=top;i++){
 if(stArr[i] == id){
 idx = i;
@@ -520,7 +526,7 @@ if(idx == -1)
 return;
 for(int i = idx;i<top;i++){
 stArr[i] = stArr[i + 1];
-stCust = stCust[i + 1];
+stCust[i] = stCust[i + 1];
 stIssue[i] = stIssue[i + 1];
 }
 top--;
@@ -554,7 +560,7 @@ return NULL;
 if(r->data == key)
 return r;
 if(key > r->data)
-searchBST(r->right,key);
+return searchBST(r->right,key);
 return searchBST(r->left , key);}
 
 //change the issue txt of a complaint
@@ -569,15 +575,21 @@ f->issue = newIssue;
 for(int i = 0;i < qCount;i++){
 int pos = (front + i) % n;
 if(qArr[pos] == id)
-qIssue[i] = newIssue;}
+qIssue[pos] = newIssue;}
+
+for(int i = 0;i <= top;i++){
+if(stArr[i] == id)
+stIssue[i] = newIssue;}
+
 cout<<"Complaint Updated!"<<endl;
 }
 
 //check if the customer still has complaints
-boolcustomerHasComplaints(Node* r,int cid){
+bool customerHasComplaints(Node* r,int cid){
 if(r == NULL)
 return false;
-if(r->cust_id == cid && (r->status == stPending || r-status == stResolved))
+if(r->cust_id == cid && (r->status == stPending || r->status == stResolved))
+return true;
 return customerHasComplaints(r->left,cid) || customerHasComplaints(r->right,cid);}
 
 //print complaints sorted by id
@@ -602,7 +614,7 @@ preorderTraversal(r->right);}
 void preorderSave(Node* r,ofstream& out){
 if(r == NULL)
 return;
-out<<r->data<<"|"<<cust_id<<"|"<<r->status<<"|"<<r->issue<<endl;
+out<<r->data<<"|"<<r->cust_id<<"|"<<r->status<<"|"<<r->issue<<endl;
 preorderSave(r->left,out);
 preorderSave(r->right,out);}
 
@@ -723,21 +735,26 @@ int pos = (front + i) % n;
 compFile<<" "<<qArr[pos];}
 
 compFile<<endl;
+compFile<<"STACK:";
+for(int i = 0;i <= top;i++){
+compFile<<" "<<stArr[i];}
+
+compFile<<endl;
 compFile.close();
 cout<<"Data saved to files!"<<endl;}
 
 //load from the saved records
 void loadData(){
-ifstream custFile(customers.txt);
+ifstream custFile("customers.txt");
 if(custFile.is_open()){
 string line;
 while(getline(custFile,line)){
 if(line == "")
 continue;
-loadInsertCust(txtToInt(fieldAt(line,0)), fieldAt(line,1) , fieldAt(line,2));}
+loadInsertCust(textToInt(fieldAt(line,0)), fieldAt(line,1) , fieldAt(line,2));}
 custFile.close();}
 
-ifstream compFIle("complaints.txt");
+ifstream compFile("complaints.txt");
 if(!compFile.is_open())
 return;
 string line;
@@ -761,7 +778,7 @@ if(st != stPending && st != stResolved && st != stArchived)
 st = stPending;
 string iss = fieldAt(line,3);
 root = insertBST(root,id,cid,iss,st);}
-compFile.close();}
+compFile.close();
 
 //rebuild stack and queue from saved ids
 if(queueLine != ""){
@@ -786,6 +803,7 @@ push(f->data,f->cust_id,f->issue);}
 //checkpoint
 
 //================THE MAIN===================//
+int main() {
 int ch = 0,id,cid;
 string name,phone,issue;
 bool running = true;
@@ -815,10 +833,10 @@ if(!readInt("Enter choice:" , ch)){
 break;}
 
 switch(ch){
-case 1 : 
+case 1 :
 if(!readPositiveInt("ID ", cid)){running = false;break;}
 if(searchCust(cid)){
-cout<<"Customer already exists!<<endl;
+cout<<"Customer already exists!"<<endl;
 break;}
 
 if(!readName("Name: ", name)){running = false;break;}
@@ -826,7 +844,7 @@ if(!readPhone("Phone",phone)){running = false;break;}
 insertCust(cid,name,phone);
 break;
 
-case 2 : 
+case 2 :
 printCustList();
 break;
 case 3 :
@@ -844,7 +862,7 @@ cout<<"ID already used!"<<endl;
 break;}
 
 if(!readPositiveInt("Customer ID : ",cid)){running = false;break;}
-if(searchBST(cid)){
+if(!searchCust(cid)){
 cout<<"Customer not found!"<<endl;
 break;}
 
@@ -857,7 +875,7 @@ break;
 case 5 :
 displayQ();
 break;
-case 6 : 
+case 6 :
 if(isEmptyQ()){
 cout<<"Queue Underflow!"<<endl;
 }else if(isFullS()){
@@ -873,39 +891,39 @@ f->status = stResolved;
 cout<<"Resolved complaint : "<<rid<<endl;}
 break;
 
-case 7 : 
+case 7 :
 displayS();
 break;
-case 8 : 
+case 8 :
 pop();
 break;
 
-case 9 : 
+case 9 :
 if(!readPositiveInt("Enter ID : ",id)){running = false;break;}
 {
 Node* f = searchBST(root,id);
-if(f = NULL)
+if(f == NULL)
 cout<<"Not Found!"<<endl;
 else
-cout<<f->data<<" | Cust: "<<f->cust_id<<" | "<<" | "<<f->status<<" | "<<f->issue<<endl;}
+cout<<f->data<<" | Cust: "<<f->cust_id<<" | "<<f->status<<" | "<<f->issue<<endl;}
 
 break;
 
-case 10 : 
+case 10 :
 if(root == NULL)
 cout<<"No complaints"<<endl;
 else
 inorderTraversal(root);
 break;
 
-case 11 : 
+case 11 :
 if(root == NULL)
 cout<<"No complaints!"<<endl;
 else
 preorderTraversal(root);
 break;
 
-case 12 : 
+case 12 :
 if(!readPositiveInt("ID: ",cid)){running = false;break;}
 if(!searchCust(cid)){
 cout<<"Not found!"<<endl;
@@ -916,17 +934,17 @@ if(!readPhone("New Phone: ",phone)){running = false;break;}
 updateCustomer(cid,name,phone);
 break;
 
-case 13 : 
+case 13 :
 if(!readPositiveInt("Complaint ID : ",id)){running  = false;break;}
 if(searchBST(root,id) == NULL){
 cout<<"NOT FOUND!"<<endl;
 break;}
 
-if(!readIssue("New issue: ")){running = false;break;}
+if(!readIssue("New issue: ",issue)){running = false;break;}
 updateComplaintIssue(id,issue);
 break;
 
-case 14 : 
+case 14 :
 if(!readPositiveInt("ID to delete : ",id)){running = false;break;}
 if(searchBST(root,id) == NULL)
 cout<<"Not found!"<<endl;
@@ -937,15 +955,16 @@ root = delNode(root,id);
 cout<<"Deleted"<<endl;}
 break;
 
-case 15 : 
+case 15 :
 sortPendingByCust();
 break;
 
-case 16 : 
+case 16 :
 running = false;
 break;
-default : 
+default :
 cout<<"Invalid Choice!!"<<endl;}
+}
 
 saveData(); //save before exit (issue)
 cout<<"Exiting..."<<endl;
@@ -954,6 +973,4 @@ freeBST(root);
 root = NULL;
 
 return 0;
-
-}
 }
