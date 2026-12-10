@@ -22,14 +22,14 @@ A console application for a customer complaint office. Customers are stored in a
 
 ## How to Compile and Run
 
-The project source code is in the `Source_Code` file in the repository root. It uses only standard C++ (`iostream`, `string`, `fstream`, `sstream`, `cctype`), with no external libraries.
+The project source code is in the `main.cpp` file inside the `Source Code` folder. It uses only standard C++ (`iostream`, `string`, `fstream`, `sstream`, `cctype`), with no external libraries.
 
-Because the source file has no `.cpp` extension, compile it by telling the compiler to treat it as C++:
+Compile it from the repository root:
 
 | Platform | Compile | Run |
 | --- | --- | --- |
-| Linux / macOS | `g++ -x c++ Source_Code -o complaint_office` | `./complaint_office` |
-| Windows (Command Prompt or MinGW) | `g++ -x c++ Source_Code -o complaint_office.exe` | `complaint_office.exe` |
+| Linux / macOS | `g++ "Source Code/main.cpp" -o complaint_office` | `./complaint_office` |
+| Windows (Command Prompt or MinGW) | `g++ "Source Code/main.cpp" -o complaint_office.exe` | `complaint_office.exe` |
 
 ---
 
