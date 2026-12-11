@@ -1,0 +1,387 @@
+CS212 Customer Complaint Office — Test Cases
+Idea 68 | Section 7175 | 24 tests
+
+------------------------------------------------------------------------
+01-Empty-structures
+------------------------------------------------------------------------
+Test case: 1 - Empty structures
+Input: 2, 5, 7, 6, 8, 16
+Expected output: Empty messages are shown and the program does not crash.
+Actual output:
+No customers
+Queue is empty
+Stack is empty
+Queue Underflow!
+Stack Underflow!
+Result: Pass
+Category: Empty structure
+Screenshot: Screenshots/01-Empty-structures.png
+
+------------------------------------------------------------------------
+02-Normal-workflow
+------------------------------------------------------------------------
+Test case: 2 - Normal workflow
+Input: Add customer 1, add complaint 101, show pending, resolve, show resolved, remove last resolved, search 101, exit
+Expected output: Complaint moves from Pending to Resolved! to Archived.
+Actual output:
+Customer added!
+Complaint saved!
+Pending complaints: 1
+Resolved complaint : 101
+Popped complaint ID: 101 [Archived]
+101 | Cust: 1 | Archived | Internet is slow
+Result: Pass
+Category: Normal operation / Integration
+Screenshot: Screenshots/02-Normal-workflow.png
+
+------------------------------------------------------------------------
+03-Duplicate-IDs
+------------------------------------------------------------------------
+Test case: 3 - Duplicate IDs
+Input: Add customer 1 twice, add complaint 101 twice
+Expected output: Duplicate customer and complaint IDs are rejected.
+Actual output:
+Customer already exists!
+ID already used!
+Result: Pass
+Category: Invalid data
+Screenshot: Screenshots/03-Duplicate-IDs.png
+
+------------------------------------------------------------------------
+04-Invalid-input-and-missing-records
+------------------------------------------------------------------------
+Test case: 4 - Invalid input and missing records
+Input: abc, 99, add complaint for customer 999, search complaint 999
+Expected output: Invalid input and missing-record messages are shown.
+Actual output:
+Invalid input , please enter a number
+Invalid Choice!!
+Customer not found!
+Not Found!
+Result: Pass
+Category: Invalid data
+Screenshot: Screenshots/04-Invalid-input-and-missing-records.png
+
+------------------------------------------------------------------------
+05-Queue-FIFO
+------------------------------------------------------------------------
+Test case: 5 - Queue FIFO
+Input: Add complaints 101, 102, 103, resolve once, show pending
+Expected output: Complaint 101 is resolved first; 102 and 103 remain pending.
+Actual output:
+Resolved complaint : 101
+Pending complaints: 2
+ID : 102 | Cust: 2 | Second
+ID : 103 | Cust: 3 | Third
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/05-Queue-FIFO.png
+
+------------------------------------------------------------------------
+06-Stack-LIFO
+------------------------------------------------------------------------
+Test case: 6 - Stack LIFO
+Input: Add complaints 101, 102, 103, resolve all, show resolved, remove last resolved, show resolved
+Expected output: Last resolved complaint 103 is removed first.
+Actual output:
+Resolved complaints: 3
+ID: 103 | Cust: 3 | Third
+ID: 102 | Cust: 2 | Second
+ID: 101 | Cust: 1 | First
+Popped complaint ID: 103 [Archived]
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/06-Stack-LIFO.png
+
+------------------------------------------------------------------------
+07-BST-search-and-traversals
+------------------------------------------------------------------------
+Test case: 7 - BST search and traversals
+Input: Add complaints 50, 30, 70, search 30, show sorted, show preorder
+Expected output: Search finds 30; sorted order is 30, 50, 70; preorder is 50, 30, 70.
+Actual output:
+30 | Cust: 1 | Pending | Left issue
+Sorted: 30, 50, 70
+Preorder: 50, 30, 70
+Result: Pass
+Category: Algorithm and complexity
+Screenshot: Screenshots/07-BST-search-and-traversals.png
+
+------------------------------------------------------------------------
+08-Bubble-Sort-pending-by-customer-ID
+------------------------------------------------------------------------
+Test case: 8 - Bubble Sort pending by customer ID
+Input: Add complaints for customers 3, 1, 2, choose option 15, then show pending
+Expected output: Sorted display shows customer IDs 1, 2, 3; queue order stays unchanged.
+Actual output:
+ID: 102 | Cust: 1 | Customer one
+ID: 103 | Cust: 2 | Customer two
+ID: 101 | Cust: 3 | Customer three
+Queue order unchanged: 101, 102, 103
+Result: Pass
+Category: Algorithm and complexity
+Screenshot: Screenshots/08-Bubble-Sort-pending-by-customer-ID.png
+
+------------------------------------------------------------------------
+09-Update-customer-and-complaint
+------------------------------------------------------------------------
+Test case: 9 - Update customer and complaint
+Input: Add customer 1, add complaint 101, update customer, update complaint, show customers, search 101
+Expected output: Updated customer and complaint data are shown.
+Actual output:
+Customer Updated!
+Complaint Updated!
+1-Ahmed Updated [01055555555]
+101 | Cust: 1 | Pending | New issue
+Result: Pass
+Category: Normal operation
+Screenshot: Screenshots/09-Update-customer-and-complaint.png
+
+------------------------------------------------------------------------
+10-Delete-rules
+------------------------------------------------------------------------
+Test case: 10 - Delete rules
+Input: Add customer 1, add complaint 101, try delete customer, delete complaint, delete customer, show customers
+Expected output: Customer deletion is blocked first, then allowed after complaint deletion.
+Actual output:
+Can't delete customer , customer has complaints!
+Deleted
+Customer deleted!
+No customers
+Result: Pass
+Category: Integration / Boundary
+Screenshot: Screenshots/10-Delete-rules.png
+
+------------------------------------------------------------------------
+11a-Save-and-load
+------------------------------------------------------------------------
+Test case: 11a - Save and load
+Input: Run 1 add customer 1 and complaint 101 then exit; Run 2 show customers, show pending, search 101
+Expected output: Data is loaded again on the second run.
+Actual output:
+Customer added!
+Complaint saved!
+Data saved to files!
+1-Ahmed Selim [01012345678]
+Pending complaints: 1
+101 | Cust: 1 | Pending | Saved issue
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/11a-Save-data.png
+
+------------------------------------------------------------------------
+11b-Save-and-load
+------------------------------------------------------------------------
+Test case: 11b - Save and load
+Input: Run 1 add customer 1 and complaint 101 then exit; Run 2 show customers, show pending, search 101
+Expected output: Data is loaded again on the second run.
+Actual output:
+Customer added!
+Complaint saved!
+Data saved to files!
+1-Ahmed Selim [01012345678]
+Pending complaints: 1
+101 | Cust: 1 | Pending | Saved issue
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/11b-Load-data.png
+
+------------------------------------------------------------------------
+12-Queue-full-capacity
+------------------------------------------------------------------------
+Test case: 12 - Queue full capacity
+Input: Add customer 1, add complaints 1 to 100, try add one more, show pending
+Expected output: Queue accepts 100 complaints and rejects the next one.
+Actual output:
+Pending complaints: 100
+Queue Overflow
+Result: Pass
+
+## Tricky Tests
+Category: Boundary and single item
+Screenshot: Screenshots/12-Queue-full-capacity.png
+
+------------------------------------------------------------------------
+13-Validation-gauntlet
+------------------------------------------------------------------------
+Test case: 13 - Validation gauntlet
+Input: Customer ID 0, -5, 999999999999999999999, then 1; names Al, Ahmed123, Ahmed Selim; phones 123, 01012345678; issue Bad | issue, then Good issue; search 101
+Expected output: Invalid IDs, names, phone, and issue are rejected; valid customer and complaint are saved.
+Actual output:
+id must be greater than zero!
+Number is too big, Enter a smaller number
+Invalid Name , 3 to 30 letters and spaces only!
+Invalid phone number, enter from 7 to 15 digits!
+Issue can't contain | , this can break save file!!
+101 | Cust: 1 | Pending | Good issue
+Result: Pass
+Category: Invalid data
+Screenshot: Screenshots/13-Validation-gauntlet.png
+
+------------------------------------------------------------------------
+14-BST-delete-node-with-two-children
+------------------------------------------------------------------------
+Test case: 14 - BST delete node with two children
+Input: Complaints 50, 30, 70, 60, 80; delete 50; sorted; preorder; search 50; search 60
+Expected output: Successor 60 replaces 50; sorted 30,60,70,80; preorder starts 60; 50 not found.
+Actual output:
+Deleted
+30 | Cust: 1 | Pending | Left
+60 | Cust: 1 | Pending | Successor
+70 | Cust: 1 | Pending | Right
+80 | Cust: 1 | Pending | Far right
+Not Found!
+60 | Cust: 1 | Pending | Successor
+Result: Pass
+Category: Boundary and single item / Integration
+Screenshot: Screenshots/14-BST-delete-two-children.png
+
+------------------------------------------------------------------------
+15-Reuse-deleted-complaint-ID
+------------------------------------------------------------------------
+Test case: 15 - Reuse deleted complaint ID
+Input: Add complaint 101 First, delete 101, add complaint 101 Reused, search 101
+Expected output: Deleted ID can be reused safely.
+Actual output:
+Deleted
+Complaint saved!
+101 | Cust: 1 | Pending | Reused
+Result: Pass
+Category: Boundary and single item
+Screenshot: Screenshots/15-Reuse-deleted-complaint-ID.png
+
+------------------------------------------------------------------------
+16-Queue-FIFO-after-removals-and-new-arrivals
+------------------------------------------------------------------------
+Test case: 16 - Queue FIFO after removals and new arrivals
+Input: Complaints 101,102,103; resolve twice; add 104,105; show pending; resolve; show pending
+Expected output: Resolves 101,102; pending 103,104,105; next resolve 103.
+Actual output:
+Resolved complaint : 101
+Resolved complaint : 102
+Pending complaints: 3
+ID : 103 | Cust: 3 | Three
+ID : 104 | Cust: 1 | Four
+ID : 105 | Cust: 2 | Five
+Resolved complaint : 103
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/16-Queue-FIFO-after-removals.png
+
+------------------------------------------------------------------------
+17-Update-synchronization-across-Queue,-Stack,-BST
+------------------------------------------------------------------------
+Test case: 17 - Update synchronization across Queue, Stack, BST
+Input: Complaints 101,102; resolve 101; update 101 to New resolved; show resolved; search 101; update 102 to New pending; show pending; search 102
+Expected output: Stack/BST agree on 101; Queue/BST agree on 102.
+Actual output:
+ID : 101 | Cust: 1 | New resolved
+101 | Cust: 1 | Resolved! | New resolved
+ID : 102 | Cust: 1 | New pending
+102 | Cust: 1 | Pending | New pending
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/17-Update-synchronization.png
+
+------------------------------------------------------------------------
+18-Delete-pending-complaint,-resolve-next
+------------------------------------------------------------------------
+Test case: 18 - Delete pending complaint, resolve next
+Input: Complaints 101 Delete me, 102 Resolve me; delete 101; resolve; show resolved; search 101
+Expected output: Resolve takes 102; 101 is not found.
+Actual output:
+Deleted
+Resolved complaint : 102
+ID : 102 | Cust: 2 | Resolve me
+Not Found!
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/18-Delete-pending-resolve-next.png
+
+------------------------------------------------------------------------
+19-Customer-deletion-blocked-until-archived
+------------------------------------------------------------------------
+Test case: 19 - Customer deletion blocked until archived
+Input: Customer 1, complaint 101, resolve, delete customer, remove last resolved, delete customer, show customers
+Expected output: First deletion blocked; after archive deletion succeeds.
+Actual output:
+Can't delete customer , customer has complaints!
+Popped complaint ID: 101 [Archived]
+Customer deleted!
+No customers
+Result: Pass
+Category: Integration / Boundary
+Screenshot: Screenshots/19-Customer-delete-after-archive.png
+
+------------------------------------------------------------------------
+20-Missing-records
+------------------------------------------------------------------------
+Test case: 20 - Missing records
+Input: Update customer 999, update complaint 999, delete complaint 999, delete customer 999, search 999
+Expected output: Not-found messages and no crash.
+Actual output:
+Not found!
+NOT FOUND!
+Not found!
+Not Found
+Not Found!
+Program finished with exit code 0
+Result: Pass
+Category: Invalid data / Empty structure
+Screenshot: Screenshots/20-Missing-records.png
+
+------------------------------------------------------------------------
+21-Bubble-Sort-display-does-not-break-FIFO
+------------------------------------------------------------------------
+Test case: 21 - Bubble Sort display does not break FIFO
+Input: Complaints 101 customer 3, 102 customer 1, 103 customer 2; option 15; resolve; show pending
+Expected output: Sorted display 102,103,101; resolve still takes 101.
+Actual output:
+ID: 102 | Cust: 1 | One
+ID: 103 | Cust: 2 | Two
+ID: 101 | Cust: 3 | Three
+Resolved complaint : 101
+Pending complaints: 2
+Result: Pass
+Category: Algorithm and complexity / Integration
+Screenshot: Screenshots/21-Bubble-Sort-keeps-FIFO.png
+
+------------------------------------------------------------------------
+22a-Save-load-preserves-Queue,-Stack,-Archived-status
+------------------------------------------------------------------------
+Test case: 22a - Save/load preserves Queue, Stack, Archived status
+Input: Complaints 101,102,103,104; resolve 101,102; remove last resolved; exit; run again; show pending, resolved, sorted
+Expected output: Pending 103,104; stack only 101; statuses Resolved!, Archived, Pending, Pending.
+Actual output:
+Pending complaints: 2
+ID : 103 | Cust: 1 | Pending three
+ID : 104 | Cust: 2 | Pending four
+Resolved complaints: 1
+ID : 101 | Cust: 1 | Resolved one
+101 | Cust: 1 | Resolved! | Resolved one
+102 | Cust: 2 | Archived | Resolved two
+103 | Cust: 1 | Pending | Pending three
+104 | Cust: 2 | Pending | Pending four
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/22a-Save-preserves-state.png
+
+------------------------------------------------------------------------
+22b-Save-load-preserves-Queue,-Stack,-Archived-status
+------------------------------------------------------------------------
+Test case: 22b - Save/load preserves Queue, Stack, Archived status
+Input: Complaints 101,102,103,104; resolve 101,102; remove last resolved; exit; run again; show pending, resolved, sorted
+Expected output: Pending 103,104; stack only 101; statuses Resolved!, Archived, Pending, Pending.
+Actual output:
+Pending complaints: 2
+ID : 103 | Cust: 1 | Pending three
+ID : 104 | Cust: 2 | Pending four
+Resolved complaints: 1
+ID : 101 | Cust: 1 | Resolved one
+101 | Cust: 1 | Resolved! | Resolved one
+102 | Cust: 2 | Archived | Resolved two
+103 | Cust: 1 | Pending | Pending three
+104 | Cust: 2 | Pending | Pending four
+Result: Pass
+Category: Integration
+Screenshot: Screenshots/22b-Load-preserves-state.png
