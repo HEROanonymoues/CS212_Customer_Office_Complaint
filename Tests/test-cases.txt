@@ -15,7 +15,7 @@ Queue Underflow!
 Stack Underflow!
 Result: Pass
 Category: Empty structure
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 01)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 01)
 
 ------------------------------------------------------------------------
 02-Normal-workflow
@@ -32,7 +32,7 @@ Popped complaint ID: 101 [Archived]
 101 | Cust: 1 | Archived | Internet is slow
 Result: Pass
 Category: Normal operation / Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 02)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 02)
 
 ------------------------------------------------------------------------
 03-Duplicate-IDs
@@ -45,7 +45,7 @@ Customer already exists!
 ID already used!
 Result: Pass
 Category: Invalid data
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 03)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 03)
 
 ------------------------------------------------------------------------
 04-Invalid-input-and-missing-records
@@ -60,7 +60,7 @@ Customer not found!
 Not Found!
 Result: Pass
 Category: Invalid data
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 04)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 04)
 
 ------------------------------------------------------------------------
 05-Queue-FIFO
@@ -75,7 +75,7 @@ ID : 102 | Cust: 2 | Second
 ID : 103 | Cust: 3 | Third
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 05)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 05)
 
 ------------------------------------------------------------------------
 06-Stack-LIFO
@@ -91,7 +91,7 @@ ID: 101 | Cust: 1 | First
 Popped complaint ID: 103 [Archived]
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 06)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 06)
 
 ------------------------------------------------------------------------
 07-BST-search-and-traversals
@@ -105,7 +105,7 @@ Sorted: 30, 50, 70
 Preorder: 50, 30, 70
 Result: Pass
 Category: Algorithm and complexity
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 07)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 07)
 
 ------------------------------------------------------------------------
 08-Bubble-Sort-pending-by-customer-ID
@@ -120,7 +120,7 @@ ID: 101 | Cust: 3 | Customer three
 Queue order unchanged: 101, 102, 103
 Result: Pass
 Category: Algorithm and complexity
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 08)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 08)
 
 ------------------------------------------------------------------------
 09-Update-customer-and-complaint
@@ -135,7 +135,7 @@ Complaint Updated!
 101 | Cust: 1 | Pending | New issue
 Result: Pass
 Category: Normal operation
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 09)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 09)
 
 ------------------------------------------------------------------------
 10-Delete-rules
@@ -150,7 +150,7 @@ Customer deleted!
 No customers
 Result: Pass
 Category: Integration / Boundary
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 10)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 10)
 
 ------------------------------------------------------------------------
 11a-Save-and-load
@@ -167,7 +167,7 @@ Pending complaints: 1
 101 | Cust: 1 | Pending | Saved issue
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 11a)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 11a)
 
 ------------------------------------------------------------------------
 11b-Save-and-load
@@ -184,7 +184,7 @@ Pending complaints: 1
 101 | Cust: 1 | Pending | Saved issue
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 11b)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 11b)
 
 ------------------------------------------------------------------------
 12-Queue-full-capacity
@@ -199,7 +199,7 @@ Result: Pass
 
 ## Tricky Tests
 Category: Boundary and single item
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 12)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 12)
 
 ------------------------------------------------------------------------
 13-Validation-gauntlet
@@ -216,7 +216,7 @@ Issue can't contain | , this can break save file!!
 101 | Cust: 1 | Pending | Good issue
 Result: Pass
 Category: Invalid data
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 13)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 13)
 
 ------------------------------------------------------------------------
 14-BST-delete-node-with-two-children
@@ -234,7 +234,7 @@ Not Found!
 60 | Cust: 1 | Pending | Successor
 Result: Pass
 Category: Boundary and single item / Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 14)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 14)
 
 ------------------------------------------------------------------------
 15-Reuse-deleted-complaint-ID
@@ -248,7 +248,7 @@ Complaint saved!
 101 | Cust: 1 | Pending | Reused
 Result: Pass
 Category: Boundary and single item
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 15)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 15)
 
 ------------------------------------------------------------------------
 16-Queue-FIFO-after-removals-and-new-arrivals
@@ -266,7 +266,7 @@ ID : 105 | Cust: 2 | Five
 Resolved complaint : 103
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 16)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 16)
 
 ------------------------------------------------------------------------
 17-Update-synchronization-across-Queue,-Stack,-BST
@@ -281,7 +281,7 @@ ID : 102 | Cust: 1 | New pending
 102 | Cust: 1 | Pending | New pending
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 17)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 17)
 
 ------------------------------------------------------------------------
 18-Delete-pending-complaint,-resolve-next
@@ -296,7 +296,7 @@ ID : 102 | Cust: 2 | Resolve me
 Not Found!
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 18)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 18)
 
 ------------------------------------------------------------------------
 19-Customer-deletion-blocked-until-archived
@@ -311,7 +311,7 @@ Customer deleted!
 No customers
 Result: Pass
 Category: Integration / Boundary
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 19)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 19)
 
 ------------------------------------------------------------------------
 20-Missing-records
@@ -328,7 +328,7 @@ Not Found!
 Program finished with exit code 0
 Result: Pass
 Category: Invalid data / Empty structure
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 20)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 20)
 
 ------------------------------------------------------------------------
 21-Bubble-Sort-display-does-not-break-FIFO
@@ -344,7 +344,7 @@ Resolved complaint : 101
 Pending complaints: 2
 Result: Pass
 Category: Algorithm and complexity / Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 21)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 21)
 
 ------------------------------------------------------------------------
 22a-Save-load-preserves-Queue,-Stack,-Archived-status
@@ -364,7 +364,7 @@ ID : 101 | Cust: 1 | Resolved one
 104 | Cust: 2 | Pending | Pending four
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 22a)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 22a)
 
 ------------------------------------------------------------------------
 22b-Save-load-preserves-Queue,-Stack,-Archived-status
@@ -384,4 +384,4 @@ ID : 101 | Cust: 1 | Resolved one
 104 | Cust: 2 | Pending | Pending four
 Result: Pass
 Category: Integration
-Screenshot: Screenshots/CS212-All-Screenshots.pdf (Test 22b)
+Screenshot: Screenshots/CS212-All-Screenshots-fixederror.pdf (Test 22b)
